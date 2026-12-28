@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>מחלץ משאבים מקובץ PDF</title>
+<meta name="description" content="כלי צד־לקוח לחילוץ המשאבים הפנימיים של קובץ PDF: תמונות, גופנים, קבצים מצורפים ועוד. הקובץ אינו נשלח לשום שרת.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📄</text></svg>">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <svg viewBox="0 0 24 24" aria-hidden="true" class="brand-icon"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>
+      <span>מחלץ משאבים מ־PDF</span>
+    </div>
+
+    <div class="file-slot" id="fileSlot" hidden>
+      <span class="file-name" id="fileName" dir="auto"></span>
+      <span class="file-meta" id="fileMeta"></span>
+    </div>
+
+    <button type="button" class="btn btn-primary" id="resetBtn" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/></svg>
+      קובץ חדש
+    </button>
+  </div>
+</header>
+
+<main>
+  <!-- ---------- upload ---------- -->
+  <section id="dropView" class="view">
+    <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="בחירת קובץ PDF">
+      <svg viewBox="0 0 24 24" class="drop-icon" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5-5 5 5"/><path d="M12 5v13"/></svg>
+      <h1>גררו לכאן קובץ PDF</h1>
+      <p>או <button type="button" class="linklike" id="browseBtn">בחרו קובץ מהמחשב</button></p>
+      <p class="hint">העיבוד מתבצע כולו בדפדפן. הקובץ אינו נשלח לשום שרת.</p>
+    </div>
+    <input type="file" id="fileInput" accept="application/pdf,.pdf" hidden>
+  </section>
+
+  <!-- ---------- loading ---------- -->
+  <section id="loadView" class="view" hidden>
+    <div class="loading">
+      <div class="spinner" aria-hidden="true"></div>
+      <p id="loadStatus">קורא את הקובץ…</p>
+    </div>
+  </section>
+
+  <!-- ---------- results ---------- -->
+  <section id="resultView" class="view" hidden>
+    <div class="summary" id="summary"></div>
+    <div class="notices" id="notices"></div>
+
+    <div class="toolbar">
+      <div class="chips" id="chips"></div>
+      <div class="toolbar-left">
+        <input type="search" id="search" class="search" placeholder="חיפוש בשם או בפרטים…" aria-label="חיפוש">
+        <button type="button" class="btn" id="zipBtn">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>
+          <span id="zipLabel">הורדת הכל (ZIP)</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="grid" id="grid"></div>
+    <div class="empty" id="emptyState" hidden>לא נמצאו משאבים התואמים לסינון.</div>
+    <nav class="pager" id="pager" hidden></nav>
+  </section>
+</main>
+
+<!-- ---------- detail dialog ---------- -->
+<dialog id="detail" class="detail">
+  <header class="detail-head">
+    <h2 id="detailTitle" dir="auto"></h2>
+    <button type="button" class="btn btn-icon" id="detailClose" aria-label="סגירה">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+    </button>
+  </header>
+  <div class="detail-body" id="detailBody"></div>
+  <footer class="detail-foot" id="detailFoot"></footer>
+</dialog>
+
+<div class="toast" id="toast" hidden></div>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
