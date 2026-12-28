@@ -59,14 +59,14 @@
 
 ### באתר
 
-הכלי מתפרסם ב־Cloudflare Pages: https://mechalets-pdf.pages.dev
+הכלי מתפרסם ב־Cloudflare Pages: https://pdf-resources.pages.dev
 
 אין שלב בנייה ואין תלויות — `index.html` טוען מודולי ES רגילים מתיקיית `js/`, ולכן
 מפרסמים את הקבצים כמו שהם:
 
 ```bash
 rm -rf site && mkdir site && cp -r index.html styles.css js site/
-npx wrangler pages deploy site --project-name mechalets-pdf --branch main
+npx wrangler pages deploy site --project-name pdf-resources --branch main
 ```
 
 ### מקומית
